@@ -10,3 +10,4 @@ def decide_action(triggered_policies):
         return "FLAG"
     else:
         return "ALLOW"
+
