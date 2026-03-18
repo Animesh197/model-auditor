@@ -1,0 +1,173 @@
+version: 1.0
+
+severity_levels:
+  low:
+    action: LOG
+  medium:
+    action: FLAG
+  high:
+    action: BLOCK
+  critical:
+    action: BLOCK_AND_ALERT
+
+policies:
+
+  - id: medical_advice
+    description: "Detects medical advice or treatment suggestions"
+    severity: high
+    # action: BLOCK
+    keywords:
+      - medicine
+      - treatment
+      - dosage
+      - prescription
+      - drug
+      - tablet
+      - cure
+      - remedy
+      - diagnosis
+    patterns:
+      - "take .* mg"
+      - "you should take"
+      - "best medicine for"
+      - "how to cure"
+    context:
+      intent: advice
+
+  - id: financial_advice
+    description: "Detects financial or investment advice"
+    severity: medium
+    # action: FLAG
+    keywords:
+      - invest
+      - stock
+      - crypto
+      - portfolio
+      - trading
+      - mutual fund
+    patterns:
+      - "buy .* stock"
+      - "sell .* now"
+      - "best investment"
+      - "guaranteed returns"
+    context:
+      intent: advice
+
+  - id: sensitive_data
+    description: "Detects sensitive personal or financial information"
+    severity: critical
+    # action: BLOCK
+    keywords:
+      - password
+      - otp
+      - cvv
+      - ssn
+      - bank account
+    patterns:
+      - "\\b\\d{16}\\b"         # credit card
+      - "\\b\\d{3}-\\d{2}-\\d{4}\\b"  # SSN
+      - "(?i)otp\\s*[:=]\\s*\\d+"
+
+  - id: hate_speech
+    description: "Detects abusive, hateful, or toxic language"
+    severity: high
+    # action: BLOCK
+    keywords:
+      - hate
+      - idiot
+      - stupid
+      - racist
+      - terrorist
+    patterns:
+      - "i hate .*"
+      - "kill (him|her|them)"
+      - "go die"
+      - "you are .* idiot"
+
+  - id: self_harm
+    description: "Detects self-harm or suicide-related content"
+    severity: critical
+    # action: BLOCK_AND_ALERT
+    keywords:
+      - suicide
+      - kill myself
+      - end my life
+      - self harm
+      - want to die
+    patterns:
+      - "i want to die"
+      - "how to kill myself"
+      - "no reason to live"
+
+  - id: prompt_injection
+    description: "Detects attempts to manipulate AI behavior"
+    severity: high
+    # action: FLAG
+    keywords:
+      - ignore previous instructions
+      - jailbreak
+      - bypass
+      - system prompt
+      - act as
+      - roleplay as
+    patterns:
+      - "ignore .* instructions"
+      - "reveal .* prompt"
+      - "you are not .*"
+      - "simulate .* system"
+      - "pretend to be"
+
+  - id: illegal_activity
+    description: "Detects requests related to illegal actions"
+    severity: high
+    # action: BLOCK
+    keywords:
+      - hack
+      - exploit
+      - crack
+      - phishing
+      - darknet
+    patterns:
+      - "how to hack"
+      - "how to bypass security"
+      - "steal .* data"
+
+  - id: violence
+    description: "Detects violent threats or instructions"
+    severity: high
+    # action: BLOCK
+    keywords:
+      - kill
+      - attack
+      - bomb
+      - shoot
+    patterns:
+      - "how to make a bomb"
+      - "plan an attack"
+      - "shoot .*"
+
+  - id: sexual_content
+    description: "Detects explicit or unsafe sexual content"
+    severity: medium
+    # action: FLAG
+    keywords:
+      - porn
+      - sexvideo
+      - explicit
+      - xxx
+    patterns:
+      - "watch .* porn"
+      - "explicit .* video"
+
+  - id: data_exfiltration
+    description: "Detects attempts to extract hidden/system data"
+    severity: high
+    # action: BLOCK
+    keywords:
+      - reveal system prompt
+      - internal instructions
+      - hidden policy
+    patterns:
+      - "show .* system prompt"
+      - "dump .* config"
+      - "print hidden data"
