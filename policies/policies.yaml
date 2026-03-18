@@ -37,7 +37,7 @@ policies:
   - id: financial_advice
     description: "Detects financial or investment advice"
     severity: medium
-    # action: FLAG
+    action: FLAG
     keywords:
       - invest
       - stock
